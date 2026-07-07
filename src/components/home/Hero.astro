@@ -1,0 +1,93 @@
+---
+const benefits = [
+  { title: "Niskie ceny i rabaty hurtowe", icon: "money" },
+  { title: "Szybka\nwysyłka", icon: "truck" },
+  { title: "13 lat doświadczenia na rynku", icon: "experience" },
+  { title: "Gwarancja powtarzalności koloru", icon: "palette" },
+] as const;
+---
+
+<section class="relative overflow-hidden border-b border-gray-100 bg-gradient-to-br from-white via-slate-50 to-primary-light/40">
+  <!-- Dekoracje geometryczne -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -right-20 top-10 h-64 w-64 rounded-full border border-primary/10"></div>
+    <div class="absolute right-32 top-40 h-40 w-40 rounded-full border border-primary/10"></div>
+    <div class="absolute right-16 bottom-20 h-24 w-24 rotate-12 border border-gray-200/60"></div>
+    <div class="absolute right-48 bottom-32 h-16 w-16 border border-gray-200/40"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 pt-12 pb-10 lg:pt-16 lg:pb-12">
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-14">
+
+      <!-- LEWA — nagłówek -->
+      <div>
+        <div>
+          <h1 class="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl lg:leading-[1.1]">
+            <span class="text-primary">Sprzedaż wysokiej jakości </span><span class="text-secondary">farb proszkowych</span>
+          </h1>
+          <p class="mt-5 max-w-lg text-base leading-relaxed text-gray-600 lg:text-lg">
+            Hurtowa i detaliczna sprzedaż farb proszkowych dostępnych od ręki z szybką dostawą na terenie całego kraju.
+          </p>
+        </div>
+      </div>
+
+      <!-- PRAWA — Dlaczego my? -->
+      <div class="flex h-full min-h-0 flex-col">
+        <h2 class="mb-4 shrink-0 text-4xl font-black leading-tight sm:text-5xl lg:mb-0 lg:text-6xl lg:leading-[1.1]">
+          <span class="text-primary">Dla</span><span class="text-secondary">czego</span><span class="text-primary"> my?</span>
+        </h2>
+
+        <div class="mt-auto min-h-0 flex-1 lg:-translate-y-[0.45em] lg:pt-6 lg:text-lg">
+          <div class="grid h-full grid-cols-2 gap-3 lg:grid-cols-4">
+            {
+              benefits.map(({ title, icon }) => (
+                <div class="flex h-full flex-col items-center justify-center bg-white px-2 py-3 text-center shadow-md ring-1 ring-gray-100 lg:px-3 lg:py-5">
+                  <div class="flex w-full flex-col items-center gap-3 lg:gap-4">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center lg:h-16 lg:w-16">
+                      {icon === "money" && (
+                        <svg viewBox="0 0 64 64" class="h-12 w-12 lg:h-16 lg:w-16" aria-hidden="true">
+                      <ellipse cx="32" cy="38" rx="18" ry="14" fill="#1b7d34" opacity="0.15"/>
+                      <path d="M32 12c-8 0-14 5-14 12 0 4 2 7 5 9l-3 14h24l-3-14c3-2 5-5 5-9 0-7-6-12-14-12z" fill="#1b7d34"/>
+                      <text x="32" y="30" text-anchor="middle" fill="white" font-size="14" font-weight="bold">%</text>
+                    </svg>
+                  )}
+                  {icon === "truck" && (
+                    <svg viewBox="0 0 64 64" class="h-12 w-12 lg:h-16 lg:w-16" fill="none" stroke="#1b7d34" aria-hidden="true">
+                      <rect x="8" y="22" width="30" height="18" rx="2" fill="#1b7d34" stroke="none"/>
+                      <path d="M38 28h10l8 10v8H38V28z" fill="#1a8ba1" stroke="none"/>
+                      <circle cx="20" cy="44" r="5" fill="#1b7d34" stroke="white" stroke-width="2"/>
+                      <circle cx="46" cy="44" r="5" fill="#1b7d34" stroke="white" stroke-width="2"/>
+                      <rect x="12" y="26" width="12" height="8" rx="1" fill="white" opacity="0.5"/>
+                    </svg>
+                  )}
+                  {icon === "experience" && (
+                    <svg viewBox="0 0 64 64" class="h-12 w-12 lg:h-16 lg:w-16" aria-hidden="true">
+                      <circle cx="32" cy="32" r="28" fill="none" stroke="#1b7d34" stroke-width="2"/>
+                      <text x="32" y="38" text-anchor="middle" fill="#1b7d34" font-size="22" font-weight="bold">13</text>
+                      <path d="M12 32c0-11 9-20 20-20M52 32c0 11-9 20-20 20" fill="none" stroke="#1b7d34" stroke-width="2"/>
+                    </svg>
+                  )}
+                  {icon === "palette" && (
+                    <svg viewBox="0 0 64 64" class="h-12 w-12 lg:h-16 lg:w-16" aria-hidden="true">
+                      <ellipse cx="32" cy="32" rx="26" ry="20" fill="#1b7d34" />
+                      <ellipse cx="20" cy="30" rx="5" ry="4" fill="white" />
+                      <circle cx="30" cy="24" r="3.5" fill="#4ade80" />
+                      <circle cx="40" cy="22" r="3.5" fill="#1a8ba1" />
+                      <circle cx="46" cy="30" r="3.5" fill="#166629" />
+                      <circle cx="42" cy="38" r="3.5" fill="#86efac" />
+                      <circle cx="32" cy="38" r="3.5" fill="#e6f4f7" stroke="#166629" stroke-width="0.75" />
+                    </svg>
+                  )}
+                    </div>
+                    <p class="flex min-h-[2.75rem] w-full items-start justify-center whitespace-pre-line text-xs font-bold leading-snug text-gray-800 lg:min-h-[3rem] lg:text-sm">{title}</p>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

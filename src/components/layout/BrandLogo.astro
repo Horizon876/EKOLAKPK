@@ -1,0 +1,37 @@
+---
+interface Props {
+  showTagline?: boolean;
+  taglineClass?: string;
+  class?: string;
+}
+
+const { showTagline = false, taglineClass = "text-gray-500", class: className = "" } = Astro.props;
+---
+
+<a href="/" class:list={["group inline-flex shrink-0 items-center gap-2.5", className]}>
+  <svg
+    viewBox="0 0 44 44"
+    class="h-9 w-9 shrink-0 transition-transform group-hover:scale-105"
+    aria-hidden="true"
+  >
+    <polygon fill="#1b7d34" points="0,0 44,0 44,44" />
+    <polygon fill="#1a8ba1" points="0,0 0,44 44,44" />
+    <path
+      fill="white"
+      d="M5 1 L21 19 L11 19 L27 37 L19 23 L29 23 L13 5 Z"
+    />
+  </svg>
+
+  <div class="leading-none">
+    <span class="text-[1.35rem] font-black tracking-tight">
+      <span class="text-primary">EKO</span><span class="text-secondary">LAK</span>
+    </span>
+    {
+      showTagline && (
+        <p class:list={["mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.18em]", taglineClass]}>
+          Sprzedaż farb proszkowych
+        </p>
+      )
+    }
+  </div>
+</a>

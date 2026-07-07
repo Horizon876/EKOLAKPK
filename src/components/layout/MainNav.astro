@@ -1,0 +1,61 @@
+---
+import Container from "../ui/Container.astro";
+import Icon from "../ui/Icon.astro";
+import MegaMenu from "./MegaMenu.astro";
+import { mainNavLinks } from "../../data/navigation";
+import { routes } from "../../data/routes";
+
+const currentPath = Astro.url.pathname;
+
+function isNavActive(href: string) {
+  if (href === routes.home) return currentPath === routes.home;
+  if (href === routes.farbyProszkowe) {
+    return (
+      currentPath === href ||
+      currentPath.startsWith("/farby/") ||
+      currentPath.startsWith("/produkty/")
+    );
+  }
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<nav class="relative z-50 border-b border-gray-200 bg-white">
+  <Container class="flex h-12 items-center gap-8">
+    <!-- Przycisk kategorii — ta sama szerokość w-52 co wrapper logo w headerze -->
+    <div class="relative w-52 shrink-0">
+      <button
+        id="categories-btn"
+        type="button"
+        class="flex h-12 w-full items-center gap-2 bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-hover"
+      >
+        <Icon name="menu" class="h-4 w-4" />
+        Wszystkie kategorie
+        <Icon name="chevron-down" class="h-3 w-3" />
+      </button>
+
+      <MegaMenu />
+    </div>
+
+    <div class="flex items-center gap-6 text-sm">
+      {
+        mainNavLinks.map(({ label, href }) => {
+          const isActive = isNavActive(href);
+
+          return (
+          <a
+            href={href}
+            class:list={[
+              "nav-link pb-0.5 transition-colors",
+              isActive ? "font-semibold text-primary" : "text-gray-600 hover:text-primary",
+            ]}
+            aria-current={isActive ? "page" : undefined}
+          >
+            {label}
+          </a>
+          );
+        })
+      }
+    </div>
+  </Container>
+</nav>

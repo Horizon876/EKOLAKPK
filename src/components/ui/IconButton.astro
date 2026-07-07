@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+
+type IconName = "user" | "heart" | "cart";
+
+interface Props {
+  icon: IconName;
+  label: string;
+  href?: string;
+  badge?: number | null;
+}
+
+const { icon, label, href, badge = null } = Astro.props;
+
+const className =
+  "relative flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition-colors hover:border-primary hover:text-primary";
+---
+
+{
+  href ? (
+    <a href={href} class={className} aria-label={label}>
+      <Icon name={icon} class="h-5 w-5" />
+      {
+        badge !== null && (
+          <span class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+            {badge}
+          </span>
+        )
+      }
+    </a>
+  ) : (
+    <button type="button" class={className} aria-label={label}>
+      <Icon name={icon} class="h-5 w-5" />
+      {
+        badge !== null && (
+          <span class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+            {badge}
+          </span>
+        )
+      }
+    </button>
+  )
+}

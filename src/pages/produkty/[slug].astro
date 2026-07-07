@@ -1,0 +1,27 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PagePlaceholder from "../../components/ui/PagePlaceholder.astro";
+import { products } from "../../data/products";
+import { routes } from "../../data/routes";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+---
+
+<Layout title={`${product.ral} ${product.ralName} – EKOLAK`}>
+  <PagePlaceholder
+    title={product.name}
+    description={`${product.ral} · ${product.ralName} · ${product.finish} · ${product.weight} · ${product.price} zł`}
+  />
+  <div class="mx-auto max-w-7xl px-4 pb-16">
+    <a href={routes.farbyProszkowe} class="text-sm font-medium text-primary hover:underline">
+      ← Wróć do produktów
+    </a>
+  </div>
+</Layout>

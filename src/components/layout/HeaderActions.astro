@@ -1,0 +1,25 @@
+---
+import Icon from "../ui/Icon.astro";
+import IconButton from "../ui/IconButton.astro";
+import { headerActions, siteConfig } from "../../data/navigation";
+---
+
+<div class="hidden shrink-0 items-center gap-2 lg:flex">
+  <a href={siteConfig.phoneHref} class="flex items-center gap-2 transition-opacity hover:opacity-80">
+  <div class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-500">
+    <Icon name="phone" class="h-5 w-5" />
+  </div>
+  <div class="leading-tight">
+    <p class="text-xs text-gray-400">{siteConfig.phoneCta}</p>
+    <p class="text-xs font-semibold text-gray-700">{siteConfig.phone}</p>
+  </div>
+  </a>
+</div>
+
+<div class="ml-auto flex shrink-0 items-center gap-3">
+  {
+    headerActions.map(({ icon, badge, label, href }) => (
+      <IconButton icon={icon} badge={badge} label={label} href={href} />
+    ))
+  }
+</div>
