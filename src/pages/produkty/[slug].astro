@@ -19,7 +19,7 @@ const { product } = Astro.props;
     title={product.name}
     description={`${product.ral} · ${product.ralName} · ${product.finish} · ${product.weight} · ${product.price} zł`}
   />
-  <div class="mx-auto max-w-7xl px-4 pb-16">
+  <div class="mx-auto w-full max-w-[1440px] px-4 pb-16 md:px-8">
     <a href={routes.farbyProszkowe} class="text-sm font-medium text-primary hover:underline">
       ← Wróć do produktów
     </a>

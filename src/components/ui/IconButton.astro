@@ -13,13 +13,13 @@ interface Props {
 const { icon, label, href, badge = null } = Astro.props;
 
 const className =
-  "relative flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition-colors hover:border-primary hover:text-primary";
+  "relative flex h-9 w-9 items-center justify-center text-gray-500 transition-colors hover:bg-black/10";
 ---
 
 {
   href ? (
     <a href={href} class={className} aria-label={label}>
-      <Icon name={icon} class="h-5 w-5" />
+      <Icon name={icon} class={icon === "cart" ? "h-8 w-8" : "h-7 w-7"} />
       {
         badge !== null && (
           <span class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
@@ -30,7 +30,7 @@ const className =
     </a>
   ) : (
     <button type="button" class={className} aria-label={label}>
-      <Icon name={icon} class="h-5 w-5" />
+      <Icon name={icon} class={icon === "cart" ? "h-8 w-8" : "h-7 w-7"} />
       {
         badge !== null && (
           <span class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">

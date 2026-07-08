@@ -4,7 +4,7 @@ import { ralColorGroups, ralColors } from "../data/ralColors";
 ---
 
 <Layout title="Wzornik RAL – EKOLAK">
-  <main class="mx-auto max-w-7xl px-4 py-10 lg:py-14">
+  <main class="mx-auto w-full max-w-[1440px] px-4 py-10 md:px-8 lg:py-14">
     <div class="max-w-3xl">
       <h1 class="text-3xl font-black text-gray-900 sm:text-4xl">
         <span class="text-primary">Wzornik </span><span class="text-secondary">RAL</span>
@@ -238,5 +238,12 @@ import { ralColorGroups, ralColors } from "../data/ralColors";
   backBtn?.addEventListener("click", showGroupsView);
   searchInput?.addEventListener("input", handleSearchInput);
 
-  showGroupsView();
+  const initialQuery = new URLSearchParams(window.location.search).get("q")?.trim() ?? "";
+
+  if (initialQuery) {
+    if (searchInput) searchInput.value = initialQuery;
+    showSearchView(initialQuery);
+  } else {
+    showGroupsView();
+  }
 </script>

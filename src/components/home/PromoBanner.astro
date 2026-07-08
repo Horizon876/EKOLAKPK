@@ -1,0 +1,45 @@
+---
+import { routes } from "../../data/routes";
+---
+
+<section class="relative w-full overflow-hidden bg-white">
+  <div
+    class="relative mx-auto flex min-h-[190px] w-full max-w-[1440px] items-end px-4 sm:min-h-[210px] md:px-8 lg:min-h-[230px]"
+  >
+    <div class="relative z-10 w-[42%] max-w-[340px] shrink-0 self-end sm:w-[38%] lg:max-w-[380px]">
+      <img
+        src="/images/banners/kurier.png"
+        alt="Kurier w czerwonym uniformie trzymający paczkę"
+        class="h-[170px] w-full object-contain object-bottom sm:h-[190px] lg:h-[220px]"
+        width="400"
+        height="600"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+
+    <div class="relative z-10 flex flex-1 flex-col justify-center pb-5 pl-1 sm:pb-6 sm:pl-4 md:pl-8 lg:pb-8">
+      <a href={routes.farbyProszkowe} class="group inline-block transition-opacity hover:opacity-90">
+        <p
+          class="promo-banner-title text-[1.65rem] font-extrabold uppercase leading-none tracking-tight text-[#ff5500] sm:text-4xl lg:text-[2.75rem]"
+        >
+          DARMOWA DOSTAWA
+        </p>
+        <p
+          class="promo-banner-price mt-1 text-xl font-extrabold uppercase italic leading-none text-black sm:text-3xl lg:text-[2.35rem]"
+        >
+          JUŻ OD 349 zł
+        </p>
+        <p class="mt-2 text-xs italic text-gray-800 sm:text-sm">*Zamów i oszczędzaj!*</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .promo-banner-title,
+  .promo-banner-price {
+    font-style: italic;
+    text-shadow: 2px 3px 0 rgb(196 196 196);
+  }
+</style>

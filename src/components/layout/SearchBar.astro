@@ -1,20 +1,53 @@
 ---
 import Icon from "../ui/Icon.astro";
 import { siteConfig } from "../../data/navigation";
+import { routes } from "../../data/routes";
+
+interface Props {
+  variant?: "default" | "hero" | "xkom";
+}
+
+const { variant = "default" } = Astro.props;
+const isHero = variant === "hero";
+const isXkom = variant === "xkom";
 ---
 
-<div class="flex max-w-xl flex-1 overflow-hidden rounded border border-gray-300">
+<form
+  action={routes.wzornikRal}
+  method="get"
+  class:list={[
+    "flex min-w-0 overflow-hidden bg-white",
+    isXkom
+      ? "h-9 flex-1 border border-gray-200 shadow-sm"
+      : isHero
+        ? "w-full border border-gray-300 shadow-md"
+        : "max-w-xl flex-1 rounded border border-gray-300",
+  ]}
+>
   <input
     type="search"
-    placeholder={siteConfig.searchPlaceholder}
-    class="flex-1 bg-white px-3 py-2 text-sm outline-none placeholder:text-gray-400"
+    name="q"
+    placeholder={isXkom ? siteConfig.homeSearchPlaceholder : siteConfig.searchPlaceholder}
+    class:list={[
+      "min-w-0 flex-1 bg-white outline-none placeholder:text-gray-400",
+      isXkom ? "px-3 py-1.5 text-sm" : isHero ? "px-5 py-4 text-base" : "px-3 py-2 text-sm",
+    ]}
   />
 
   <button
     type="submit"
-    class="flex items-center justify-center bg-primary px-4 transition-colors hover:bg-primary-hover"
-    aria-label="Search"
+    class:list={[
+      "flex shrink-0 items-center justify-center bg-primary transition-colors hover:bg-primary-hover",
+      isXkom ? "px-3.5" : isHero ? "px-6" : "px-4",
+    ]}
+    aria-label="Szukaj"
   >
-    <Icon name="search" class="h-4 w-4 text-white" />
+    <Icon
+      name="search"
+      class:list={[
+        "text-white",
+        isHero ? "h-5 w-5" : "h-4 w-4",
+      ]}
+    />
   </button>
-</div>
+</form>

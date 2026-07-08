@@ -1,5 +1,11 @@
 ---
 import BrandLogo from "./BrandLogo.astro";
+
+interface Props {
+  size?: "default" | "lg" | "header";
+}
+
+const { size = "default" } = Astro.props;
 ---
 
-<BrandLogo />
+<BrandLogo size={size} />

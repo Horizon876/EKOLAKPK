@@ -26,7 +26,6 @@ const strokeIcons = {
   user: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
   heart:
     "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z",
-  cart: "M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.6 8h13.2M7 13L5.4 5M17 21a1 1 0 100-2 1 1 0 000 2zm-10 0a1 1 0 100-2 1 1 0 000 2z",
   headset:
     "M3 18v-6a9 9 0 0118 0v6M3 18a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5zm18 0a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5z",
   phone:
@@ -34,7 +33,7 @@ const strokeIcons = {
 };
 
 const strokeWidth =
-  name === "headset" || name === "phone" || name === "user" || name === "heart" || name === "cart"
+  name === "headset" || name === "phone" || name === "user" || name === "heart"
     ? "1.5"
     : "2";
 ---
@@ -47,6 +46,29 @@ const strokeWidth =
       <rect x="18" y="45" width="6" height="25" rx="2" />
       <rect x="56" y="45" width="6" height="25" rx="2" />
       <rect x="18" y="55" width="44" height="4" rx="2" />
+    </svg>
+  ) : name === "cart" ? (
+    <svg
+      viewBox="0 0 24 24"
+      class={className}
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+        stroke-width="1.5"
+        d="M2.5 5H6V8"
+      />
+      <path
+        stroke-linecap="square"
+        stroke-linejoin="miter"
+        stroke-width="1.5"
+        d="M6 8 8.5 15.5h8l2-8H6"
+      />
+      <circle cx="10" cy="19" r="1.1" stroke-width="1.5" />
+      <circle cx="17" cy="19" r="1.1" stroke-width="1.5" />
     </svg>
   ) : (
     <svg class={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

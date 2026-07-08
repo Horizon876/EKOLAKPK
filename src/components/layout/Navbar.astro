@@ -1,0 +1,134 @@
+---
+import Logo from "./Logo.astro";
+import SearchBar from "./SearchBar.astro";
+import HeaderActions from "./HeaderActions.astro";
+import Icon from "../ui/Icon.astro";
+import {
+  homeNavLinks,
+  homePaintDropdownLinks,
+  isHomePaintDropdownActive,
+  isNavLinkActive,
+} from "../../data/navigation";
+
+const currentPath = Astro.url.pathname;
+const paintsDropdownActive = isHomePaintDropdownActive(currentPath);
+
+const contentWidthClass = "mx-auto w-full max-w-lg lg:max-w-xl xl:max-w-2xl";
+---
+
+<header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white shadow-sm">
+  <div class="mx-auto w-full max-w-[1440px] px-4 md:px-8">
+    <div class="grid grid-cols-[auto_1fr_auto] grid-rows-[3.5rem_2.5rem] items-center gap-x-3 lg:gap-x-4">
+      <div class="row-span-2 flex h-full items-center self-stretch py-1">
+        <Logo size="header" />
+      </div>
+
+      <div class="flex h-14 min-w-0 items-center">
+        <div class={contentWidthClass}>
+          <SearchBar variant="xkom" />
+        </div>
+      </div>
+
+      <div class="row-span-2 flex items-end self-stretch py-1">
+        <HeaderActions />
+      </div>
+
+      <div class="col-start-2 flex h-10 min-w-0 items-center">
+        <div class={contentWidthClass}>
+          <nav
+            class="flex h-10 items-center justify-between gap-3 sm:gap-4"
+            aria-label="Nawigacja kategorii"
+          >
+            {
+              homeNavLinks.slice(0, 1).map(({ label, href }) => {
+                const isActive = isNavLinkActive(currentPath, href);
+
+                return (
+                  <a
+                    href={href}
+                    class:list={[
+                      "whitespace-nowrap text-xs font-semibold transition-colors lg:text-sm",
+                      isActive ? "text-primary" : "text-gray-600 hover:text-primary",
+                    ]}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {label}
+                  </a>
+                );
+              })
+            }
+
+            <details class="group relative">
+              <summary
+                class:list={[
+                  "flex cursor-pointer list-none items-center gap-1 whitespace-nowrap text-xs font-semibold transition-colors marker:content-none lg:text-sm [&::-webkit-details-marker]:hidden",
+                  paintsDropdownActive ? "text-primary" : "text-gray-600 hover:text-primary",
+                ]}
+              >
+                Farby proszkowe
+                <Icon
+                  name="chevron-down"
+                  class="h-3 w-3 transition-transform group-open:rotate-180"
+                />
+              </summary>
+
+              <ul
+                class="absolute left-1/2 top-full z-50 mt-1 min-w-[15rem] -translate-x-1/2 border border-gray-200 bg-white py-1 shadow-lg"
+                role="menu"
+              >
+                {
+                  homePaintDropdownLinks.map(({ label, href }) => {
+                    const isActive = isNavLinkActive(currentPath, href);
+
+                    return (
+                      <li role="none">
+                        <a
+                          href={href}
+                          role="menuitem"
+                          class:list={[
+                            "block px-4 py-2 text-xs transition-colors lg:text-sm",
+                            isActive
+                              ? "bg-primary-light font-semibold text-primary"
+                              : "text-gray-700 hover:bg-gray-50 hover:text-primary",
+                          ]}
+                          aria-current={isActive ? "page" : undefined}
+                        >
+                          {label}
+                        </a>
+                      </li>
+                    );
+                  })
+                }
+              </ul>
+            </details>
+
+            {
+              homeNavLinks.slice(1).map(({ label, href }) => {
+                const isActive = isNavLinkActive(currentPath, href);
+
+                return (
+                  <a
+                    href={href}
+                    class:list={[
+                      "whitespace-nowrap text-xs font-semibold transition-colors lg:text-sm",
+                      isActive ? "text-primary" : "text-gray-600 hover:text-primary",
+                    ]}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {label}
+                  </a>
+                );
+              })
+            }
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  details > summary {
+    outline: none;
+  }
+</style>

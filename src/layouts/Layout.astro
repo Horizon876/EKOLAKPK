@@ -1,6 +1,5 @@
 ---
-import SiteHeader from "../components/layout/SiteHeader.astro";
-import MainNav from "../components/layout/MainNav.astro";
+import Navbar from "../components/layout/Navbar.astro";
 import Footer from "../components/layout/Footer.astro";
 import "../styles/global.css";
 
@@ -12,7 +11,7 @@ const { title = "EKOLAK – Farby Proszkowe" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="pl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,9 +19,8 @@ const { title = "EKOLAK – Farby Proszkowe" } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class="bg-white text-sm text-gray-700 antialiased">
-    <SiteHeader />
-    <MainNav />
+  <body class="bg-gray-100 text-sm text-gray-700 antialiased">
+    <Navbar />
     <slot />
     <Footer />
   </body>

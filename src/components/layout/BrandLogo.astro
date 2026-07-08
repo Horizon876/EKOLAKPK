@@ -2,16 +2,45 @@
 interface Props {
   showTagline?: boolean;
   taglineClass?: string;
+  variant?: "default" | "hero";
+  size?: "default" | "lg" | "header";
   class?: string;
 }
 
-const { showTagline = false, taglineClass = "text-gray-500", class: className = "" } = Astro.props;
+const {
+  showTagline = false,
+  taglineClass = "text-gray-500",
+  variant = "default",
+  size = "default",
+  class: className = "",
+} = Astro.props;
+
+const isHero = variant === "hero";
+const isLarge = size === "lg";
+const isHeader = size === "header";
 ---
 
-<a href="/" class:list={["group inline-flex shrink-0 items-center gap-2.5", className]}>
+<a
+  href="/"
+  class:list={[
+    "group inline-flex shrink-0 items-center gap-2.5",
+    isHero && "flex-col gap-5 sm:flex-row sm:gap-6 lg:gap-8",
+    isHeader && "h-[5.25rem] items-center",
+    className,
+  ]}
+>
   <svg
     viewBox="0 0 44 44"
-    class="h-9 w-9 shrink-0 transition-transform group-hover:scale-105"
+    class:list={[
+      "shrink-0 transition-transform group-hover:scale-105",
+      isHero
+        ? "h-32 w-32 sm:h-40 sm:w-40 lg:h-48 lg:w-48"
+        : isHeader
+          ? "h-[5.25rem] w-[5.25rem]"
+          : isLarge
+            ? "h-12 w-12"
+            : "h-9 w-9",
+    ]}
     aria-hidden="true"
   >
     <polygon fill="#1b7d34" points="0,0 44,0 44,44" />
@@ -23,12 +52,29 @@ const { showTagline = false, taglineClass = "text-gray-500", class: className = 
   </svg>
 
   <div class="leading-none">
-    <span class="text-[1.35rem] font-black tracking-tight">
+    <span
+      class:list={[
+        "font-black tracking-tight",
+        isHero
+          ? "text-5xl sm:text-6xl lg:text-7xl"
+          : isHeader
+            ? "text-[2rem] leading-none"
+            : isLarge
+              ? "text-[1.85rem]"
+              : "text-[1.35rem]",
+      ]}
+    >
       <span class="text-primary">EKO</span><span class="text-secondary">LAK</span>
     </span>
     {
       showTagline && (
-        <p class:list={["mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.18em]", taglineClass]}>
+        <p
+          class:list={[
+            "font-semibold uppercase tracking-[0.18em]",
+            isHero ? "mt-3 text-sm sm:text-base" : "mt-1 text-[0.6rem]",
+            taglineClass,
+          ]}
+        >
           Sprzedaż farb proszkowych
         </p>
       )

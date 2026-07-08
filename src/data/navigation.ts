@@ -78,5 +78,39 @@ export const siteConfig = {
   phone: "+48 607 175 722",
   phoneHref: "tel:+48607175722",
   searchPlaceholder: "Szukaj po kolorze, kodzie RAL, zastosowaniu...",
+  homeSearchPlaceholder: "Czego szukasz? Szukaj po kodzie RAL, strukturze...",
   phoneCta: "Masz pytania zadzwoń",
+  openStatus: "Teraz otwarte",
 } as const;
+
+export const homePaintDropdownLinks = [
+  { label: "Wszystkie farby proszkowe", href: routes.farbyProszkowe },
+  { label: "Farby Poliestrowe", href: routes.farby.poliestrowe },
+  { label: "Farby Epoksydowe", href: routes.farby.epoksydowe },
+  { label: "Podkłady Antykorozyjne", href: routes.farby.antykorozyjne },
+  { label: "Efekty Specjalne & Antyki", href: routes.farby.dekoracyjne },
+] as const;
+
+export const homeNavLinks = [
+  { label: "Strona główna", href: routes.home },
+  { label: "Wzornik RAL", href: routes.wzornikRal },
+  { label: "Kontakt", href: routes.kontakt },
+] as const;
+
+export function isHomePaintDropdownActive(currentPath: string) {
+  return homePaintDropdownLinks.some(
+    ({ href }) => currentPath === href || currentPath.startsWith(`${href}/`),
+  );
+}
+
+export function isNavLinkActive(currentPath: string, href: string) {
+  if (href === routes.home) return currentPath === routes.home;
+  if (href === routes.farbyProszkowe) {
+    return (
+      currentPath === href ||
+      currentPath.startsWith("/farby/") ||
+      currentPath.startsWith("/produkty/")
+    );
+  }
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
