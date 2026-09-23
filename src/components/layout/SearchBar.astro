@@ -27,6 +27,7 @@ const isXkom = variant === "xkom";
   <input
     type="search"
     name="q"
+    id={isHero ? "heroSearchInput" : undefined}
     placeholder={isXkom ? siteConfig.homeSearchPlaceholder : siteConfig.searchPlaceholder}
     class:list={[
       "min-w-0 flex-1 bg-white outline-none placeholder:text-gray-400",

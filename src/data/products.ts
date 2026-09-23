@@ -1,6 +1,23 @@
 import { routes } from "./routes";
 
-export const products = [
+export type ProductCategory = "poliestrowe" | "epoksydowe" | "strukturalne" | "specjalne" | "antykorozyjne";
+
+export interface ProductItem {
+  slug: string;
+  name: string;
+  ral: string;
+  ralName: string;
+  finish: string;
+  weight: string;
+  price: string;
+  oldPrice: string | null;
+  badge: string | null;
+  badgeColor: string;
+  swatch: string;
+  category: ProductCategory;
+}
+
+export const products: readonly ProductItem[] = [
   {
     slug: "farba-poliestrowa-ral-9005",
     name: "Farba proszkowa poliestrowa",
@@ -13,6 +30,7 @@ export const products = [
     badge: "Bestseller",
     badgeColor: "bg-secondary",
     swatch: "#0f0f0f",
+    category: "poliestrowe",
   },
   {
     slug: "farba-poliestrowa-ral-9010",
@@ -26,6 +44,7 @@ export const products = [
     badge: "Nowość",
     badgeColor: "bg-emerald-500",
     swatch: "#f5f5f0",
+    category: "poliestrowe",
   },
   {
     slug: "farba-epoksydowo-poliestrowa-ral-7016",
@@ -39,6 +58,7 @@ export const products = [
     badge: null,
     badgeColor: "",
     swatch: "#383e42",
+    category: "epoksydowe",
   },
   {
     slug: "farba-metalik-ral-9006",
@@ -52,6 +72,7 @@ export const products = [
     badge: "-11%",
     badgeColor: "bg-red-500",
     swatch: "#a8a9ad",
+    category: "specjalne",
   },
   {
     slug: "farba-strukturalna-ral-3020",
@@ -65,6 +86,7 @@ export const products = [
     badge: null,
     badgeColor: "",
     swatch: "#cc0605",
+    category: "strukturalne",
   },
   {
     slug: "farba-termoodporna-ral-9005",
@@ -78,6 +100,7 @@ export const products = [
     badge: "Specjalna",
     badgeColor: "bg-orange-500",
     swatch: "#1a1a1a",
+    category: "specjalne",
   },
   {
     slug: "farba-poliestrowa-ral-5015",
@@ -91,6 +114,7 @@ export const products = [
     badge: null,
     badgeColor: "",
     swatch: "#007cb0",
+    category: "poliestrowe",
   },
   {
     slug: "farba-efekt-rdzy-ral-8004",
@@ -104,6 +128,63 @@ export const products = [
     badge: "Promocja",
     badgeColor: "bg-red-500",
     swatch: "#8e402a",
+    category: "specjalne",
+  },
+  {
+    slug: "farba-poliestrowa-ral-9016",
+    name: "Farba proszkowa poliestrowa",
+    ral: "RAL 9016",
+    ralName: "Biały beskidzki",
+    finish: "Gładki mat",
+    weight: "25 kg",
+    price: "245,00",
+    oldPrice: null,
+    badge: "Polecane",
+    badgeColor: "bg-primary",
+    swatch: "#f6f6f6",
+    category: "poliestrowe",
+  },
+  {
+    slug: "farba-epoksydowa-ral-7035",
+    name: "Farba proszkowa epoksydowa",
+    ral: "RAL 7035",
+    ralName: "Szary jasny",
+    finish: "Półmat",
+    weight: "25 kg",
+    price: "269,00",
+    oldPrice: null,
+    badge: null,
+    badgeColor: "",
+    swatch: "#d7d7d7",
+    category: "epoksydowe",
+  },
+  {
+    slug: "farba-antykorozyjna-podklad",
+    name: "Podkład epoksydowy cynkowy",
+    ral: "RAL 7040",
+    ralName: "Szary okienny",
+    finish: "Mat zynkowy",
+    weight: "25 kg",
+    price: "329,00",
+    oldPrice: null,
+    badge: "Ochrona",
+    badgeColor: "bg-blue-600",
+    swatch: "#9da3a6",
+    category: "antykorozyjne",
+  },
+  {
+    slug: "farba-mlotkowa-ral-6005",
+    name: "Farba proszkowa efekt młotkowy",
+    ral: "RAL 6005",
+    ralName: "Zieleń mchowa",
+    finish: "Efekt 3D / Antyk",
+    weight: "20 kg",
+    price: "359,00",
+    oldPrice: "399,00",
+    badge: "Antyk",
+    badgeColor: "bg-purple-600",
+    swatch: "#114232",
+    category: "specjalne",
   },
 ] as const;
 
@@ -114,3 +195,4 @@ export function getProductBySlug(slug: string) {
 export function getProductHref(slug: string) {
   return routes.produkt(slug);
 }
+

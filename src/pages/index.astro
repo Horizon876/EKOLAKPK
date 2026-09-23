@@ -1,12 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PromoBanner from "../components/home/PromoBanner.astro";
-import CategoryCards from "../components/home/CategoryCards.astro";
+import Hero from "../components/home/Hero.astro";
+import PaintGrid from "../components/home/PaintGrid.astro";
 ---
 
 <Layout title="EKOLAK – Farby Proszkowe | Hurtownia i Sklep">
-  <main class="bg-gray-100">
-    <PromoBanner />
-    <CategoryCards />
+  <main class="bg-gray-100 min-h-screen">
+    <!-- Clean Hero Section -->
+    <Hero />
+
+    <!-- Paint Grid List Section -->
+    <PaintGrid />
   </main>
 </Layout>

@@ -1,17 +1,18 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import PagePlaceholder from "../../components/ui/PagePlaceholder.astro";
-import { products } from "../../data/products";
+import { db } from "../../db";
+import { products as productsTable } from "../../db/schema";
+import { eq } from "drizzle-orm";
 import { routes } from "../../data/routes";
 
-export function getStaticPaths() {
-  return products.map((product) => ({
-    params: { slug: product.slug },
-    props: { product },
-  }));
-}
+const { slug } = Astro.params;
+const result = await db.select().from(productsTable).where(eq(productsTable.slug, slug as string));
+const product = result[0];
 
-const { product } = Astro.props;
+if (!product) {
+  return Astro.redirect('/404');
+}
 ---
 
 <Layout title={`${product.ral} ${product.ralName} – EKOLAK`}>

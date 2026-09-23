@@ -5,9 +5,11 @@ import "../styles/global.css";
 
 interface Props {
   title?: string;
+  hideNavbar?: boolean;
+  hideFooter?: boolean;
 }
 
-const { title = "EKOLAK – Farby Proszkowe" } = Astro.props;
+const { title = "EKOLAK – Farby Proszkowe", hideNavbar = false, hideFooter = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,8 +22,8 @@ const { title = "EKOLAK – Farby Proszkowe" } = Astro.props;
     <title>{title}</title>
   </head>
   <body class="bg-gray-100 text-sm text-gray-700 antialiased">
-    <Navbar />
+    {!hideNavbar && <Navbar />}
     <slot />
-    <Footer />
+    {!hideFooter && <Footer />}
   </body>
 </html>

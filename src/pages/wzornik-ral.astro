@@ -185,6 +185,22 @@ import { ralColorGroups, ralColors } from "../data/ralColors";
     colorsPanel?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  function isMatch(query: string, text: string) {
+    if (!query) return true;
+    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    if (terms.length === 0) return true;
+    
+    const lowerText = text.toLowerCase();
+    const words = lowerText.split(/[\s/,\.\-\_\(\)]+/).filter(Boolean);
+
+    return terms.every(term => {
+      const matchesWordStart = words.some(w => w.startsWith(term));
+      if (matchesWordStart) return true;
+      if (term.length >= 3 && lowerText.includes(term)) return true;
+      return false;
+    });
+  }
+
   function showSearchView(query: string) {
     backBtn?.classList.add("hidden");
     toolbarEl?.classList.remove("hidden");
@@ -200,13 +216,9 @@ import { ralColorGroups, ralColors } from "../data/ralColors";
       const code = card.dataset.code ?? "";
       const name = card.dataset.name ?? "";
       const nameEn = card.dataset.nameEn ?? "";
-      const normalized = query.toLowerCase();
-      const matches =
-        !normalized ||
-        code.includes(normalized) ||
-        name.includes(normalized) ||
-        nameEn.includes(normalized) ||
-        `ral ${code}`.includes(normalized);
+      const cardText = `${code} RAL ${code} ${name} ${nameEn}`;
+
+      const matches = isMatch(query, cardText);
 
       setCardVisibility(card, matches);
       if (matches) visible += 1;

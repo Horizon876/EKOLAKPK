@@ -1,0 +1,375 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Logo from "../../components/layout/Logo.astro";
+
+// const session = Astro.cookies.get("admin_session");
+// if (!session || session.value !== "authenticated") {
+//   return Astro.redirect("/magazyn/login");
+// }
+---
+
+<Layout title="Zarządzanie Magazynem" hideNavbar={true} hideFooter={true}>
+  <div class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+      <!-- Rząd 1: Logo EKOLAK po lewej, Czerwony przycisk Wyloguj po prawej -->
+      <div class="flex flex-wrap justify-between items-center pb-4 border-b border-gray-200 gap-4">
+        <div class="flex items-center gap-3">
+          <Logo size="header-compact" />
+        </div>
+        <div>
+          <a 
+            href="/magazyn/login?logout=true" 
+            class="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded-none shadow-sm text-sm transition-colors flex items-center gap-2"
+            title="Wyloguj się z panelu"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Wyloguj
+          </a>
+        </div>
+      </div>
+
+      <!-- Rząd 2: Pod tym po lewej duża wyszukiwarka, z jej prawej strony przycisk dodaj nową farbę -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="w-full sm:flex-1 relative">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <input 
+            type="text" 
+            id="magazynSearch" 
+            placeholder="Szukaj po nazwie, firmie, RAL, lokalizacji..." 
+            class="block w-full border border-gray-300 rounded-none shadow-sm py-3 pl-11 pr-4 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary bg-white"
+          >
+        </div>
+        <button 
+          id="addBtn" 
+          class="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white px-5 py-3 rounded-none shadow-sm font-semibold text-base transition-colors flex items-center justify-center gap-2 shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Dodaj nową farbę
+        </button>
+      </div>
+
+      <!-- Paginacja -->
+      <div class="flex justify-end items-center">
+        <div class="flex items-center gap-2 text-sm text-gray-600" id="paginationControls">
+          <!-- Zostanie wypełnione przez JS -->
+        </div>
+      </div>
+
+      <!-- Tabela produktów -->
+      <div class="bg-white shadow-sm rounded-none overflow-x-auto border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Lp.</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Firma</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nazwa</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">RAL</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kg</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Lokalizacja</th>
+              <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Akcje</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody" class="bg-white divide-y divide-gray-200">
+            <tr><td colspan="7" class="px-6 py-4 text-center text-sm text-gray-500">Ładowanie danych...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Formularza -->
+  <div id="productModal" class="hidden fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-none shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+        <h3 class="text-xl font-bold text-gray-900" id="modalTitle">Dodaj nową farbę</h3>
+        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-500">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="productForm" class="p-6 space-y-4">
+        <input type="hidden" id="originalSlug" name="originalSlug">
+        
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Firma</label>
+            <input type="text" id="company" name="company" placeholder="EKOLAK" class="mt-1 block w-full border border-gray-300 rounded-none shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Nazwa</label>
+            <input type="text" id="name" name="name" required class="mt-1 block w-full border border-gray-300 rounded-none shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">RAL</label>
+            <input type="text" id="ral" name="ral" required class="mt-1 block w-full border border-gray-300 rounded-none shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Kg (Waga)</label>
+            <input type="text" id="weight" name="weight" required class="mt-1 block w-full border border-gray-300 rounded-none shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-medium text-gray-700">Lokalizacja</label>
+            <input type="text" id="location" name="location" class="mt-1 block w-full border border-gray-300 rounded-none shadow-sm py-2 px-3 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end space-x-3">
+          <button type="button" id="cancelBtn" class="bg-white border border-gray-300 rounded-none shadow-sm py-2 px-4 inline-flex justify-center text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+            Anuluj
+          </button>
+          <button type="submit" class="bg-primary border border-transparent rounded-none shadow-sm py-2 px-4 inline-flex justify-center text-sm font-medium text-white hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+            Zapisz
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  let products = [];
+  let isEditing = false;
+
+  let currentPage = 1;
+  const itemsPerPage = 50;
+  let searchQuery = '';
+
+  const tableBody = document.getElementById('productsTableBody');
+  const modal = document.getElementById('productModal');
+  const form = document.getElementById('productForm');
+  const modalTitle = document.getElementById('modalTitle');
+  const addBtn = document.getElementById('addBtn');
+  const closeBtn = document.getElementById('closeModalBtn');
+  const cancelBtn = document.getElementById('cancelBtn');
+  const searchInput = document.getElementById('magazynSearch');
+  const paginationControls = document.getElementById('paginationControls');
+
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim();
+    currentPage = 1;
+    renderTable();
+  });
+
+  const fetchProducts = async () => {
+    try {
+      const res = await fetch('/api/products');
+      products = await res.json();
+      renderTable();
+    } catch (e) {
+      console.error(e);
+      tableBody.innerHTML = '<tr><td colspan="5" class="px-6 py-4 text-center text-sm text-red-500">Błąd podczas ładowania danych</td></tr>';
+    }
+  };
+
+  function isMatch(query, text) {
+    if (!query) return true;
+    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    if (terms.length === 0) return true;
+    
+    const lowerText = text.toLowerCase();
+    const words = lowerText.split(/[\s/,\.\-\_\(\)]+/).filter(Boolean);
+
+    return terms.every(term => {
+      const matchesWordStart = words.some(w => w.startsWith(term));
+      if (matchesWordStart) return true;
+      if (term.length >= 3 && lowerText.includes(term)) return true;
+      return false;
+    });
+  }
+
+  const getFilteredProducts = () => {
+    if (!searchQuery) return products;
+
+    return products.filter(p => {
+      const combined = `${p.company || ''} ${p.name || ''} ${p.ral || ''} RAL ${p.ral || ''} ${p.location || ''} ${p.weight || ''}`;
+      return isMatch(searchQuery, combined);
+    });
+  };
+
+  const renderTable = () => {
+    const filtered = getFilteredProducts();
+    const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
+    if (currentPage > totalPages) currentPage = totalPages;
+    
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const paginated = filtered.slice(startIndex, startIndex + itemsPerPage);
+
+    if (paginated.length === 0) {
+      tableBody.innerHTML = '<tr><td colspan="7" class="px-6 py-4 text-center text-sm text-gray-500">Brak wyników</td></tr>';
+      paginationControls.innerHTML = '';
+      return;
+    }
+
+    tableBody.innerHTML = paginated.map((p, index) => `
+      <tr>
+        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+          ${startIndex + index + 1}
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+          ${p.company || 'EKOLAK'}
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+          ${p.name}
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+          ${p.ral}
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+          ${p.weight}
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+          ${p.location || '-'}
+        </td>
+        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+          <button class="text-indigo-600 hover:text-indigo-900 mr-3 edit-btn" data-slug="${p.slug}">Edytuj</button>
+          <button class="text-red-600 hover:text-red-900 delete-btn" data-slug="${p.slug}">Usuń</button>
+        </td>
+      </tr>
+    `).join('');
+
+    renderPagination(totalPages);
+
+    document.querySelectorAll('.edit-btn').forEach(btn => btn.addEventListener('click', handleEdit));
+    document.querySelectorAll('.delete-btn').forEach(btn => btn.addEventListener('click', handleDelete));
+  };
+
+  const renderPagination = (totalPages) => {
+    let html = `
+      <span class="mr-4">Strona ${currentPage} z ${totalPages}</span>
+      <button id="prevPage" class="px-3 py-1 border border-gray-300 rounded-none bg-white disabled:opacity-50 hover:bg-gray-50" ${currentPage === 1 ? 'disabled' : ''}>Poprzednia</button>
+      <button id="nextPage" class="px-3 py-1 border border-gray-300 rounded-none bg-white disabled:opacity-50 hover:bg-gray-50" ${currentPage === totalPages ? 'disabled' : ''}>Następna</button>
+    `;
+    paginationControls.innerHTML = html;
+
+    const prevBtn = document.getElementById('prevPage');
+    const nextBtn = document.getElementById('nextPage');
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderTable();
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderTable();
+        }
+      });
+    }
+  };
+
+  const toggleModal = (show = false) => {
+    if (show) modal.classList.remove('hidden');
+    else modal.classList.add('hidden');
+  };
+
+  addBtn.addEventListener('click', () => {
+    isEditing = false;
+    modalTitle.textContent = 'Dodaj nową farbę';
+    form.reset();
+    document.getElementById('originalSlug').value = '';
+    toggleModal(true);
+  });
+
+  [closeBtn, cancelBtn].forEach(btn => btn.addEventListener('click', () => toggleModal(false)));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    const originalSlug = data.originalSlug;
+    delete data.originalSlug;
+    
+    // Required schema defaults
+    data.company = data.company || 'EKOLAK';
+    data.ralName = data.ralName || data.ral;
+    data.finish = data.finish || 'Gładki mat';
+    data.price = data.price || '0';
+    data.swatch = data.swatch || '#000000';
+    data.category = data.category || 'poliestrowe';
+
+    if (!isEditing) {
+      const cleanSlug = `${data.name}-${data.ral}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      data.slug = cleanSlug || `farba-${Date.now()}`;
+    } else {
+      data.slug = originalSlug;
+    }
+
+    try {
+      const url = isEditing ? `/api/products/${originalSlug}` : '/api/products';
+      const method = isEditing ? 'PUT' : 'POST';
+      
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      
+      if (res.ok) {
+        toggleModal(false);
+        fetchProducts();
+      } else {
+        alert('Wystąpił błąd podczas zapisywania');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Błąd sieci');
+    }
+  });
+
+  const handleEdit = (e) => {
+    const slug = e.target.dataset.slug;
+    const product = products.find(p => p.slug === slug);
+    if (!product) return;
+
+    isEditing = true;
+    modalTitle.textContent = 'Edytuj farbę';
+    
+    const companyInput = document.getElementById('company');
+    const nameInput = document.getElementById('name');
+    const ralInput = document.getElementById('ral');
+    const weightInput = document.getElementById('weight');
+    const locationInput = document.getElementById('location');
+
+    if (companyInput) companyInput.value = product.company || 'EKOLAK';
+    if (nameInput) nameInput.value = product.name || '';
+    if (ralInput) ralInput.value = product.ral || '';
+    if (weightInput) weightInput.value = product.weight || '';
+    if (locationInput) locationInput.value = product.location || '';
+
+    document.getElementById('originalSlug').value = slug;
+    
+    toggleModal(true);
+  };
+
+  const handleDelete = async (e) => {
+    if (!confirm('Czy na pewno chcesz usunąć tę farbę?')) return;
+    
+    const slug = e.target.dataset.slug;
+    try {
+      const res = await fetch(`/api/products/${slug}`, { method: 'DELETE' });
+      if (res.ok) fetchProducts();
+      else alert('Błąd usuwania');
+    } catch (err) {
+      console.error(err);
+      alert('Błąd sieci');
+    }
+  };
+
+  // init
+  fetchProducts();
+</script>

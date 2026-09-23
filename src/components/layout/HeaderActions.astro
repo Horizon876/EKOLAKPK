@@ -3,40 +3,58 @@ import Icon from "../ui/Icon.astro";
 import IconButton from "../ui/IconButton.astro";
 import { headerActions, siteConfig } from "../../data/navigation";
 
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 const cartAction = headerActions.find(({ icon }) => icon === "cart");
 ---
 
-<div class="inline-grid grid-cols-[auto_auto] items-center gap-x-2 gap-y-2">
-  <a
-    href={siteConfig.phoneHref}
-    class="col-start-1 row-start-1 hidden h-9 w-9 items-center justify-center text-gray-500 transition-colors hover:bg-black/10 xl:flex"
-    aria-label={siteConfig.phone}
-  >
-    <Icon name="phone" class="h-7 w-7" />
-  </a>
+{
+  compact ? (
+    <a
+      href={siteConfig.phoneHref}
+      class="flex h-9 items-center gap-2 rounded-l-full bg-secondary pl-3.5 pr-2.5 text-[10px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-secondary-hover shadow-sm"
+      title={`Zadzwoń: ${siteConfig.phone}`}
+    >
+      <span>{siteConfig.openStatus}</span>
+      <Icon name="phone" class="h-4 w-4" />
+    </a>
+  ) : (
+    <div class="inline-grid grid-cols-[auto_auto] items-center gap-x-2 gap-y-2">
+      <a
+        href={siteConfig.phoneHref}
+        class="col-start-1 row-start-1 hidden h-9 w-9 items-center justify-center text-gray-500 transition-colors hover:bg-black/10 xl:flex"
+        aria-label={siteConfig.phone}
+      >
+        <Icon name="phone" class="h-7 w-7" />
+      </a>
 
-  <a
-    href={siteConfig.phoneHref}
-    class="col-start-2 row-start-1 hidden leading-tight transition-opacity hover:opacity-80 xl:block"
-  >
-    <p class="text-[11px] text-gray-400">{siteConfig.phoneCta}</p>
-    <p class="text-xs font-semibold text-gray-700">{siteConfig.phone}</p>
-  </a>
+      <a
+        href={siteConfig.phoneHref}
+        class="col-start-2 row-start-1 hidden leading-tight transition-opacity hover:opacity-80 xl:block"
+      >
+        <p class="text-[11px] text-gray-400">{siteConfig.phoneCta}</p>
+        <p class="text-xs font-semibold text-gray-700">{siteConfig.phone}</p>
+      </a>
 
-  <div class="col-span-2 row-start-1 flex items-center gap-2 xl:row-start-2">
-    <span class="flex h-9 items-center rounded-l-full bg-secondary px-3 text-[10px] font-bold uppercase tracking-wide text-white">
-      {siteConfig.openStatus}
-    </span>
+      <div class="col-span-2 row-start-1 flex items-center gap-2 xl:row-start-2">
+        <span class="flex h-9 items-center rounded-l-full bg-secondary px-3 text-[10px] font-bold uppercase tracking-wide text-white">
+          {siteConfig.openStatus}
+        </span>
 
-    {
-      cartAction && (
-        <IconButton
-          icon={cartAction.icon}
-          badge={cartAction.badge}
-          label={cartAction.label}
-          href={cartAction.href}
-        />
-      )
-    }
-  </div>
-</div>
+        {
+          cartAction && (
+            <IconButton
+              icon={cartAction.icon}
+              badge={cartAction.badge}
+              label={cartAction.label}
+              href={cartAction.href}
+            />
+          )
+        }
+      </div>
+    </div>
+  )
+}

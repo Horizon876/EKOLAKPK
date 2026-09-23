@@ -3,7 +3,7 @@ interface Props {
   showTagline?: boolean;
   taglineClass?: string;
   variant?: "default" | "hero";
-  size?: "default" | "lg" | "header";
+  size?: "default" | "lg" | "header" | "header-compact" | "mobile-drawer";
   class?: string;
 }
 
@@ -18,6 +18,8 @@ const {
 const isHero = variant === "hero";
 const isLarge = size === "lg";
 const isHeader = size === "header";
+const isHeaderCompact = size === "header-compact";
+const isMobileDrawer = size === "mobile-drawer";
 ---
 
 <a
@@ -25,7 +27,8 @@ const isHeader = size === "header";
   class:list={[
     "group inline-flex shrink-0 items-center gap-2.5",
     isHero && "flex-col gap-5 sm:flex-row sm:gap-6 lg:gap-8",
-    isHeader && "h-[5.25rem] items-center",
+    isMobileDrawer && "flex-col items-center gap-3 text-center",
+    (isHeader || isHeaderCompact) && (isHeaderCompact ? "h-10 items-center" : "h-[5.25rem] items-center"),
     className,
   ]}
 >
@@ -35,11 +38,15 @@ const isHeader = size === "header";
       "shrink-0 transition-transform group-hover:scale-105",
       isHero
         ? "h-32 w-32 sm:h-40 sm:w-40 lg:h-48 lg:w-48"
-        : isHeader
-          ? "h-[5.25rem] w-[5.25rem]"
-          : isLarge
-            ? "h-12 w-12"
-            : "h-9 w-9",
+        : isMobileDrawer
+          ? "h-20 w-20"
+          : isHeaderCompact
+            ? "h-10 w-10"
+            : isHeader
+              ? "h-[5.25rem] w-[5.25rem]"
+              : isLarge
+                ? "h-12 w-12"
+                : "h-9 w-9",
     ]}
     aria-hidden="true"
   >
@@ -57,11 +64,15 @@ const isHeader = size === "header";
         "font-black tracking-tight",
         isHero
           ? "text-5xl sm:text-6xl lg:text-7xl"
-          : isHeader
-            ? "text-[2rem] leading-none"
-            : isLarge
-              ? "text-[1.85rem]"
-              : "text-[1.35rem]",
+          : isMobileDrawer
+            ? "text-3xl leading-none"
+            : isHeaderCompact
+              ? "text-2xl leading-none"
+              : isHeader
+                ? "text-[2rem] leading-none"
+                : isLarge
+                  ? "text-[1.85rem]"
+                  : "text-[1.35rem]",
       ]}
     >
       <span class="text-primary">EKO</span><span class="text-secondary">LAK</span>

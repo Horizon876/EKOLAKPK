@@ -2,133 +2,244 @@
 import Logo from "./Logo.astro";
 import SearchBar from "./SearchBar.astro";
 import HeaderActions from "./HeaderActions.astro";
-import Icon from "../ui/Icon.astro";
+import MobileMenu from "./MobileMenu.astro";
 import {
   homeNavLinks,
-  homePaintDropdownLinks,
-  isHomePaintDropdownActive,
   isNavLinkActive,
 } from "../../data/navigation";
 
 const currentPath = Astro.url.pathname;
-const paintsDropdownActive = isHomePaintDropdownActive(currentPath);
-
+const isHomePage = currentPath === "/" || currentPath === "";
 const contentWidthClass = "mx-auto w-full max-w-lg lg:max-w-xl xl:max-w-2xl";
 ---
 
-<header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white shadow-sm">
+<header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white shadow-sm transition-all duration-300 ease-in-out" id="site-header">
   <div class="mx-auto w-full max-w-[1440px] px-4 md:px-8">
-    <div class="grid grid-cols-[auto_1fr_auto] grid-rows-[3.5rem_2.5rem] items-center gap-x-3 lg:gap-x-4">
-      <div class="row-span-2 flex h-full items-center self-stretch py-1">
-        <Logo size="header" />
-      </div>
-
-      <div class="flex h-14 min-w-0 items-center">
-        <div class={contentWidthClass}>
-          <SearchBar variant="xkom" />
-        </div>
-      </div>
-
-      <div class="row-span-2 flex items-end self-stretch py-1">
-        <HeaderActions />
-      </div>
-
-      <div class="col-start-2 flex h-10 min-w-0 items-center">
-        <div class={contentWidthClass}>
-          <nav
-            class="flex h-10 items-center justify-between gap-3 sm:gap-4"
-            aria-label="Nawigacja kategorii"
+    {
+      isHomePage ? (
+        <div class="relative w-full overflow-hidden">
+          <!-- 1. Compact Navbar (Top of Homepage: Low height, shrunken logo, phone pastylka) -->
+          <div
+            id="nav-compact"
+            class="flex h-16 items-center justify-between gap-4 transition-all duration-300 ease-in-out"
           >
-            {
-              homeNavLinks.slice(0, 1).map(({ label, href }) => {
-                const isActive = isNavLinkActive(currentPath, href);
+            <div class="flex items-center shrink-0">
+              <Logo size="header-compact" />
+            </div>
+
+            <!-- Hamburger (mobile) -->
+            <div class="flex items-center gap-4 lg:hidden">
+              <div class="hidden sm:block">
+                <HeaderActions compact={true} />
+              </div>
+              <button
+                id="open-mobile-menu"
+                class="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary"
+                aria-label="Otwórz menu"
+              >
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center justify-center gap-4 sm:gap-8" aria-label="Nawigacja główna">
+              {homeNavLinks.map(({ label, href }) => {
+                const isHomeLink = href === "/";
+                const isPaintsLink = href === "/#farby-proszkowe";
 
                 return (
                   <a
                     href={href}
+                    data-nav-link={isHomeLink ? "home" : isPaintsLink ? "paints" : "other"}
                     class:list={[
-                      "whitespace-nowrap text-xs font-semibold transition-colors lg:text-sm",
-                      isActive ? "text-primary" : "text-gray-600 hover:text-primary",
+                      "nav-link-item whitespace-nowrap text-xs font-semibold transition-colors lg:text-sm",
+                      isHomeLink
+                        ? "text-primary font-bold border-b-2 border-primary py-1"
+                        : "text-gray-600 hover:text-primary",
                     ]}
-                    aria-current={isActive ? "page" : undefined}
                   >
                     {label}
                   </a>
                 );
-              })
-            }
+              })}
+            </nav>
 
-            <details class="group relative">
-              <summary
-                class:list={[
-                  "flex cursor-pointer list-none items-center gap-1 whitespace-nowrap text-xs font-semibold transition-colors marker:content-none lg:text-sm [&::-webkit-details-marker]:hidden",
-                  paintsDropdownActive ? "text-primary" : "text-gray-600 hover:text-primary",
-                ]}
-              >
-                Farby proszkowe
-                <Icon
-                  name="chevron-down"
-                  class="h-3 w-3 transition-transform group-open:rotate-180"
-                />
-              </summary>
+            <div class="hidden lg:flex items-center shrink-0">
+              <HeaderActions compact={true} />
+            </div>
+          </div>
 
-              <ul
-                class="absolute left-1/2 top-full z-50 mt-1 min-w-[15rem] -translate-x-1/2 border border-gray-200 bg-white py-1 shadow-lg"
-                role="menu"
-              >
-                {
-                  homePaintDropdownLinks.map(({ label, href }) => {
-                    const isActive = isNavLinkActive(currentPath, href);
+          <!-- 2. Full Expanded Navbar with SearchBar (Scrolled to #farby-proszkowe) -->
+          <div
+            id="nav-full"
+            class="hidden lg:grid grid-cols-[auto_1fr_auto] grid-rows-[3.5rem_2.5rem] items-center gap-x-3 lg:gap-x-4 transition-all duration-300 ease-in-out"
+          >
+            <div class="row-span-2 flex h-full items-center self-stretch py-1">
+              <Logo size="header" />
+            </div>
+
+            <div class="flex h-14 min-w-0 items-center">
+              <div class={contentWidthClass}>
+                <SearchBar variant="xkom" />
+              </div>
+            </div>
+
+            <div class="row-span-2 flex items-end self-stretch py-1">
+              <HeaderActions />
+            </div>
+
+            <div class="col-start-2 flex h-10 min-w-0 items-center">
+              <div class={contentWidthClass}>
+                <nav
+                  class="flex h-10 items-center justify-between gap-3 sm:gap-6"
+                  aria-label="Nawigacja główna"
+                >
+                  {homeNavLinks.map(({ label, href }) => {
+                    const isHomeLink = href === "/";
+                    const isPaintsLink = href === "/#farby-proszkowe";
 
                     return (
-                      <li role="none">
-                        <a
-                          href={href}
-                          role="menuitem"
-                          class:list={[
-                            "block px-4 py-2 text-xs transition-colors lg:text-sm",
-                            isActive
-                              ? "bg-primary-light font-semibold text-primary"
-                              : "text-gray-700 hover:bg-gray-50 hover:text-primary",
-                          ]}
-                          aria-current={isActive ? "page" : undefined}
-                        >
-                          {label}
-                        </a>
-                      </li>
+                      <a
+                        href={href}
+                        data-nav-link={isHomeLink ? "home" : isPaintsLink ? "paints" : "other"}
+                        class:list={[
+                          "nav-link-item whitespace-nowrap text-xs font-semibold transition-colors lg:text-sm",
+                          isPaintsLink
+                            ? "text-primary font-bold border-b-2 border-primary py-1"
+                            : "text-gray-600 hover:text-primary",
+                        ]}
+                      >
+                        {label}
+                      </a>
                     );
-                  })
-                }
-              </ul>
-            </details>
-
-            {
-              homeNavLinks.slice(1).map(({ label, href }) => {
-                const isActive = isNavLinkActive(currentPath, href);
-
-                return (
-                  <a
-                    href={href}
-                    class:list={[
-                      "whitespace-nowrap text-xs font-semibold transition-colors lg:text-sm",
-                      isActive ? "text-primary" : "text-gray-600 hover:text-primary",
-                    ]}
-                    aria-current={isActive ? "page" : undefined}
-                  >
-                    {label}
-                  </a>
-                );
-              })
-            }
-          </nav>
+                  })}
+                </nav>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      ) : (
+        /* Regular Subpages Navbar */
+        <div class="flex lg:grid h-16 lg:h-auto items-center justify-between lg:grid-cols-[auto_1fr_auto] lg:grid-rows-[3.5rem_2.5rem] gap-x-3 lg:gap-x-4">
+          <div class="lg:row-span-2 flex h-full items-center self-stretch py-1">
+            <Logo size="header" class="hidden lg:flex" />
+            <Logo size="header-compact" class="lg:hidden" />
+          </div>
+
+          <!-- Hamburger (mobile) -->
+          <div class="flex items-center lg:hidden">
+            <button
+              id="open-mobile-menu"
+              class="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary"
+              aria-label="Otwórz menu"
+            >
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="hidden lg:flex h-14 min-w-0 items-center">
+            <div class={contentWidthClass}>
+              <SearchBar variant="xkom" />
+            </div>
+          </div>
+
+          <div class="hidden lg:flex row-span-2 items-end self-stretch py-1">
+            <HeaderActions />
+          </div>
+
+          <div class="hidden lg:flex col-start-2 h-10 min-w-0 items-center">
+            <div class={contentWidthClass}>
+              <nav
+                class="flex h-10 items-center justify-between gap-3 sm:gap-6"
+                aria-label="Nawigacja główna"
+              >
+                {homeNavLinks.map(({ label, href }) => {
+                  const isActive = isNavLinkActive(currentPath, href);
+
+                  return (
+                    <a
+                      href={href}
+                      class:list={[
+                        "whitespace-nowrap text-xs font-semibold transition-colors lg:text-sm",
+                        isActive
+                          ? "text-primary font-bold border-b-2 border-primary py-1"
+                          : "text-gray-600 hover:text-primary",
+                      ]}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      {label}
+                    </a>
+                  );
+                })}
+              </nav>
+            </div>
+          </div>
+        </div>
+      )
+    }
   </div>
 </header>
 
-<style>
-  details > summary {
-    outline: none;
-  }
-</style>
+<MobileMenu />
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const compactNav = document.getElementById("nav-compact");
+    const fullNav = document.getElementById("nav-full");
+    const paintsSection = document.getElementById("farby-proszkowe");
+
+    // Only run this logic on desktop sizes where fullNav is visible, or if they exist.
+    // However, on mobile fullNav is always hidden via CSS (`hidden lg:grid`). 
+    // We can still run the script, CSS will override the display property due to media queries, 
+    // but wait! `style.display = "grid"` will override tailwind's `hidden lg:grid`.
+    // Let's ensure we only apply these styles if window width is >= 1024 (lg).
+    
+    if (compactNav && fullNav && paintsSection) {
+      const activeClasses = ["text-primary", "font-bold", "border-b-2", "border-primary", "py-1"];
+      const inactiveClasses = ["text-gray-600", "hover:text-primary"];
+
+      function setActiveLink(activeType: "home" | "paints") {
+        document.querySelectorAll<HTMLElement>("[data-nav-link]").forEach((link) => {
+          const isTarget = link.dataset.navLink === activeType;
+          if (isTarget) {
+            link.classList.remove(...inactiveClasses);
+            link.classList.add(...activeClasses);
+          } else if (link.dataset.navLink === "home" || link.dataset.navLink === "paints") {
+            link.classList.remove(...activeClasses);
+            link.classList.add(...inactiveClasses);
+          }
+        });
+      }
+
+      function updateNavbarOnScroll() {
+        if (window.innerWidth < 1024) {
+          // On mobile, just make sure compact is flex and full is none.
+          compactNav.style.display = "flex";
+          fullNav.style.display = "none";
+          return;
+        }
+
+        const rect = paintsSection.getBoundingClientRect();
+        const isScrolledToPaints = rect.top <= 140;
+
+        if (isScrolledToPaints) {
+          compactNav.style.display = "none";
+          fullNav.style.display = "grid";
+          setActiveLink("paints");
+        } else {
+          fullNav.style.display = "none";
+          compactNav.style.display = "flex";
+          setActiveLink("home");
+        }
+      }
+
+      window.addEventListener("scroll", updateNavbarOnScroll, { passive: true });
+      window.addEventListener("resize", updateNavbarOnScroll, { passive: true });
+      updateNavbarOnScroll();
+    }
+  });
+</script>

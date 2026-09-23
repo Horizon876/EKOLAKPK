@@ -3,17 +3,26 @@ import SearchBar from "../layout/SearchBar.astro";
 ---
 
 <section class="relative overflow-hidden border-b border-gray-200 bg-white">
-  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    <div class="absolute inset-0 bg-[#1a8ba1]/[0.035]" style="clip-path: polygon(0 0, 0 100%, 100% 100%);"></div>
-    <div class="absolute inset-0 bg-[#1b7d34]/[0.035]" style="clip-path: polygon(0 0, 100% 0, 100% 100%);"></div>
+  <!-- Full-Width Stretched Logo Background Pattern -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
+    <svg
+      viewBox="0 0 44 44"
+      preserveAspectRatio="none"
+      class="h-full w-full block opacity-25 filter contrast-105"
+    >
+      <polygon fill="#1b7d34" points="0,0 44,0 44,44" />
+      <polygon fill="#1a8ba1" points="0,0 0,44 44,44" />
+    </svg>
+    <!-- Smooth fade transition over center text area -->
+    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/85 via-50% to-transparent"></div>
   </div>
 
-  <div class="relative mx-auto w-full max-w-[1440px] px-4 py-12 text-center md:px-8 lg:py-16">
+  <div class="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-8 text-center sm:py-12 md:px-8 lg:py-16">
     <div class="mx-auto max-w-3xl">
-      <h1 class="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl lg:leading-[1.1]">
+      <h1 class="text-3xl font-black leading-tight sm:text-4xl md:text-5xl lg:text-6xl lg:leading-[1.1]">
         <span class="text-primary">Sprzedaż wysokiej jakości </span><span class="text-secondary">farb proszkowych</span>
       </h1>
-      <p class="mt-5 text-base leading-relaxed text-gray-600 lg:text-lg">
+      <p class="mt-4 text-sm sm:text-base font-medium leading-relaxed text-gray-700 lg:text-lg lg:mt-5">
         Hurtowa i detaliczna sprzedaż farb proszkowych dostępnych od ręki z szybką dostawą na terenie całego kraju.
       </p>
     </div>

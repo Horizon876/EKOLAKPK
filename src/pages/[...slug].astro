@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import PagePlaceholder from "../components/ui/PagePlaceholder.astro";
 import { pageTitles } from "../data/routes";
 
+export const prerender = true;
+
 export function getStaticPaths() {
   return Object.entries(pageTitles).map(([slug, title]) => ({
     params: { slug },
